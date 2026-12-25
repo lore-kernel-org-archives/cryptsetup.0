@@ -1,96 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798117997;
-	b=Ib9auz+AOZ2x7iHPlPaZA13oqKBe5am8mcVXnYQnp5fxjsxQS/pjr+uD1V0384KetZgP
-	 tNlxG26sllNWqF9nuCadMSEWwwOVt9CE1hoP1XuuSP7vF+vNyRFgAz4CTU2MDO8IKUhIv
-	 pntB5kKSJKOsycs2hs56fM9faB2YsEYdSQpJoNc4wDskAZ97jV/IsxdYtU3MkDwiUqO07
-	 bqTA9ibHwPgY4WKuaBmaXDQkOngzcSkzlpBhLXq3RzuIKJHiWS+Dqho1ARzMzjqEtgX7F
-	 ZfGEwIJGH17IEcPddQEtXm7jVfBDDs6HHzgJFwyHokdUUZs1IjTfHLFkn5AxOcZFd1g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798117997;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=ozrS0dqNC9xjyalV1gD+FIlDdtsOlYzpsh3ybLqkL7A=;
-	b=V03HMcHzFG6+SLBMY0gq+b06AdKTzoVDqnctx2O5f62haNhCGq1/bPW2AgV6rItWgurZ
-	 /J3gsQkpTf7z4taQTxYZkRHwPNolH9D1Co2olLLMpIaESniBesPGxzZ8JeyTK1irq8HGV
-	 chYRTbnISTrzoyMCzO1/zK0AGULINXSXk+Hjv+iM6K/UiHroEcZtX581r2Qz4ctqJ3h24
-	 WHHFLfLwZ8E2qmZ4HWGG84c5UojK41LhY57So+GVeiAtmTI8ym3A9+1G0cWl8jcqF8GRk
-	 hK58/FVZgcCoc0enXzQ/vu0HxTagqBeuAh8KzMwmFXrMZRdsuTGlEIoeqzC+jppaQhA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=md+bi9AV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.128
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798185328;
+	b=VY4hWcRkZpfw1mIohn43fRk0ObEfbdze3PO/2QMqJ1m3G+cpWM8kL7OB/b10hblE/lM8
+	 HKUwsbuXdMUs9S+GXQ12/xCC3ET1P0jbY38r2UcuU6mmLi9JVTbLgtCMsA5Ef7dqc7S8A
+	 U2yACy9v8BRehB93hVIbkgTTwcnupIFYY33o/S3ixYEhhRHAj1ovxsUzg6tVR30WirVOV
+	 nyc0712jPbjWHyY22T5q9iPvRNQE7b1kbCYn9gYU7hzaqLgMDfAILyZGRghj1tF1xh/NR
+	 BiqPjA7f0OZJlqBDngP+0rxbn/+t/vn/msPtm57BerPYKaBZTgYo6RD5cqGDGTF6raw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798185328;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=NkpWLsiGWlfLjsXbmBGnkJbF1kb1Y5rCQbw0TZ9wPTc=;
+	b=itmA04SB6xqNoMDoC/gjbPoZItEITlYPwXvb2UqycwoNGpkFTLp9w0qfqmR9WLgkXKiG
+	 eKMGUHMTc8vvqyVh/Dcar32Lsk7qnTkbojYh0D4Ua/WMQdG3An6rPsArfRnQQdLQ/dLIZ
+	 WgBc5Jugm5Aim7DRiXDE78T7KkmynyqQGzm842xEK9rof7r1Ax2CjNixMmvq/cK5PeRol
+	 CbazfDTySs659eNSFAMn8HmvNiWn3ua6Yk0vuWQWnylWBtedXORGxkchhRH/GX4POLiOc
+	 Ucs2xlYpE7bU6W12/0mICtNrrrdE4l/KbhLrWxYSXnKWgFipIQysSFidhGM4khrGCxg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b="dkd4u/9v";
+	arc=none smtp.remote-ip=54.254.200.128
+Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D36C9606A31A
-	for <cryptsetup@lists.linux.dev>; Thu, 24 Dec 2026 13:13:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D36C9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD4F606A31A
+	for <cryptsetup@lists.linux.dev>; Fri, 25 Dec 2026 07:55:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CD4F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=md+bi9AV
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1793069c88.0
-        for <cryptsetup@lists.linux.dev>; Thu, 24 Dec 2026 05:13:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798117996; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JFzYXe3+cZcZWgi3mQKkahG6WdpI5CGLxpwzSp4KVg89QsSrvi7L/XMK0OUTOJipmJ
-         a2p986GdM5yJvmF23fDqisu1Y+G+Ru7X9t+xv9cQ9Tg1ruJOZnaHAs6BZq16s3u9oOkO
-         1a+sBzAw6WGh49x7ofZmd/gHaSUn/4ACTVQcKTGh1LWDSqDZO4NkvPWFWlIqLxG7nmvE
-         0a7SqKjCR/1cy7+8DBi+4cDK6xChmDTu2Or3h7SnUJIcXNStIUQW5r4YqHa8Lzx7JEy9
-         /bOzpvUCriU/qlj6F9Pif5eWzNBpJM53XgzLSzczjFtc4ctQMq4lXO3Z/LLrey3o6xk3
-         uu8A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=ozrS0dqNC9xjyalV1gD+FIlDdtsOlYzpsh3ybLqkL7A=;
-        fh=utADXtLkPiKS2hXB71aeoagFkVnFKmPav6Pf9j2RSNc=;
-        b=nsTUvDaTnXgqJnlr2B74IZt99zzTKhXolVradY7Lvkgo/K9FXi1Ux9CmMjG4ZLPbLf
-         XdRTGtSLEfX9T77J74GV7fmDp3wrc5lDUz424k+gt2uu1Fqmy1OORL7cyDOgwXwlinyJ
-         OM93Pl8iao3t/PE/lZbs2RNtnnv8FQO4JTSTVhMhXEhDM03G1djnQOqXdc1IqbQ0+Hh5
-         XA2hrgu+866nDwQDuwIaGV5oTi7DVdTD9UF5sbaX8H41O361HhtBpWhnuiY/oZwFbMhS
-         IwZW8PUEObHgn+JNCBM2/eg1M41vW2pLICSyjNULY1RHQWo7Y2gxZgqP/NLRqbPC7CDg
-         GW2A==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798117996; x=1798722796; darn=lists.linux.dev;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=ozrS0dqNC9xjyalV1gD+FIlDdtsOlYzpsh3ybLqkL7A=;
-        b=md+bi9AV1AX63zCM/MXyOCOfcrfbDsmEEybpHz2dNIKQ9K05zrErX9tPgVJv/lz7mi
-         T6/ECzVC55uVGppXrl7lpvaEuKy64DtITJeBQqTssNz6e5SLEBFVoUG7mPZZJpkc0hEy
-         O/cAUh0hSzw7kioCLjGSjOfRGXTWF2vh0hWulxu/kuPgOr+kEDgLEDVlbTqQTGrIsfhp
-         DA2Nkh17oUllHpZREmN4Pe5wWMNdo9l6cKIU/5/ywJrCG9f8AxrzXVsTo+YV5ac4Zydy
-         fuETranxPDNhuoZnkcoR/ldG6aeFpTCABQ+1Kk4DV2tiAfO69YUavVPezjCOb5JzCvoM
-         HKsQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798117996; x=1798722796;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ozrS0dqNC9xjyalV1gD+FIlDdtsOlYzpsh3ybLqkL7A=;
-        b=wHBiNh+jBsn3trP34fw09dFcCS5NtKLbbMlvR5n6EGMUdY+IBbo8Wfoabx9fpV01Ey
-         CrpFsZCPC26f+eK9WCsoVWj7cG6I8QmOuesEmL34gdDZcqIE8YMg5fGy63nKI5yRIHXW
-         PSSOBoCN9onLJx4RaRpBO3xq1nJOjY+5TDlH/m/5Qer3xaMScb1Mq4XQxXbOSK0cC1wU
-         KEEADpEuSSLwAZ+fxhiOL0GGe9KV3/pOfhaXp+fdZkScpypA9TYOV1ocdEsW/K7tbPla
-         wQ8Ane3T0UzKgz2xllnrMlvf6xcys4I7Q65wRPgIkkasyNMfTuRQl9l88Zsspg3Cge09
-         tr7g==
-X-Gm-Message-State: AB4q+uG/BpepRz2J2xgHvoZOERiY9USqxZdAx+KCeRdFRITcQwrYMnaU
-	An1sVsLJezzLqh3lKRqq8CFODTHN+2J8gd1t2nZ4bkB/lcODsKeCUTCnwlHpvmbRSzkY1A2z/Rr
-	Tqy64lI5VpgiyO5aEvOJgK1TbhgPrNs/KoIj6g/s=
-X-Gm-Gg: AZFdTZcJxueRZu4A14UuOu7sS7zG8e8nt5xtC9JR9+tOdg/Bcy4UpYvVvYofJaxvsdz
-	IwTMwdiW/qSuJY1gXkub7f4ZpUERIMcjL6QbugnpzC0wrGuly8DGsm4IIPtF/43Yu7Fz6e6FWzW
-	kK1uPuFDIvw7irkj8yVcRtIXplNhGqGpSTAG8DGL1W2Ark2+FTN0cx2tnQxTcQD6kr15/eSDZHz
-	U6GW/J+illABlfSv3YmFb2xa1n2jotiGgTNfmKJY+NnjzfDArlasNAjLmA+53l8XEgcgbattwIL
-	P+WZPY0cnOAWirkHw3DSwZ8vFhrJ6tezTaAj7z/3YyRJO5pnl2vb+EBYCw7Mq3Qb9t4dERgN9uq
-	/sq95oAIblZqFmWNu1L2lrNxJzGSmZbRigYh0v3BR61EWsR4dcpmiaJhwp1m5ASNddVdvrjroNm
-	JIHpjVQg==
-X-Received: by 2002:a05:7023:e46:10b0:1c4:2ae0:8f0d with SMTP id
- a92af1059eb24-1c9b94df539mr8213788c88.26.1798117995826; Thu, 24 Dec 2026
- 05:13:15 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=dkd4u/9v
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1798185317;
+	bh=NkpWLsiGWlfLjsXbmBGnkJbF1kb1Y5rCQbw0TZ9wPTc=;
+	h=Message-ID:Date:MIME-Version:Subject:To:From;
+	b=dkd4u/9vXcuS7i5AohUaXq8j9muLXt40/FI5bFze1Bcb10lPws2lvIvCQ58q/hp1U
+	 iYD+2wAA5eRayYgrNaDwtt7zjPew3wwFAncGdkroGdWJva4iBKRtv+66tA8s4kWZHH
+	 hq2s9R83cc2yU8C52eu4jk0wL46hB2ZCNHQLnnvo=
+X-QQ-mid: esmtpgz14t1798185315t15d24043
+X-QQ-Originating-IP: /HFu3tOWQ4WjIGgJeWrlW2JLvIixlJDY1Sv84n6LEls=
+Received: from [10.20.50.84] ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Fri, 25 Dec 2026 15:55:14 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 6834443342080252801
+Message-ID: <90FD21731FBD1573+b85c0132-ac25-4619-94f1-124fdb58d168@uniontech.com>
+Date: Fri, 25 Dec 2026 15:55:14 +0800
 X-Mailing-List: cryptsetup@lists.linux.dev
 List-Id: <cryptsetup.lists.linux.dev>
 List-Post: <mailto:cryptsetup@lists.linux.dev>
@@ -100,54 +60,99 @@ List-Unsubscribe: <mailto:cryptsetup+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:cryptsetup+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: Jamal Issa <issa.jamal1991@gmail.com>
-Date: Thu, 24 Dec 2026 15:13:04 +0200
-X-Gm-Features: Aa3M54rvdWP19rtSrCta2ls-J5-xdbWZ8nuGdimpnCjazK8QeUoKDbT1ZW9UC7c
-Message-ID: <CAAHb0hO49ay4ADiNC=v5UGmkudfqc+RrECd+HqWkPRHQ2JWOpg@mail.gmail.com>
-Subject: LUKS2 recovery after accidental Windows GPT initialization
-To: cryptsetup@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] reencrypt: Do not run PBKDF benchmark for LUKS2 init on
+ certain conditions.
+To: Milan Broz <gmazyland@gmail.com>, cryptsetup@lists.linux.dev
+References: <58F55A37508E1A9F+20261223093820.338543-1-liangbo@uniontech.com>
+ <87a89242-d41b-412b-8255-0d6962331e3b@gmail.com>
+From: Liang Bo <liangbo@uniontech.com>
+In-Reply-To: <87a89242-d41b-412b-8255-0d6962331e3b@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpgz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz5b-0
+X-QQ-XMAILINFO: OKhYnE1LzMsBC+dNWWhh2XjUcBHjyW7BajF+4dVFNM3TXT/H+AzjH+To
+	FTG6CWgwXvBwRHKWftuRlC5immgkJnpIGt56fCN0X7CTVCVLK5sigDdaMMHAI8MFg3k7yLD
+	QEQO0TN9RfwHs9oOqIMHqeMQhttlaOvousXcRK4qY6Lf/INXg5IjJcABJHznV+pc6Z+ZjLo
+	l39Lu4WXGta3POmX6E1L7Mz9uyqkH2Jgckr1GkfYCsORJ/4pGrC2JI9jWuMO7MueNB2aX/9
+	KJOQdJYDareBUsmnEzdnP1teT3SFwOHCslG7sSv1HP1lofMVtSAK3HOxf4Ki/pVnxY0flJX
+	8C6d6WFKnK2wJiMa529xuDN6E96R7iLPXNKQSOxZNqmeRMnis96b/iXFQgdPaK5MliiHwQL
+	YhQbXNW4RKDP5VjIRggFlLNV1gPqwKPym4XgzXXfhu8FydWiQsYppZHrSWPMZ7MWcwsCtJ9
+	mItRRucph64kQNBNx/TxnoSIro/gXsQ+f/NNWxA8hxhw81wnSNLAUpeZ96FCoDsb8GmjCc9
+	RlTj/yPxDAD/+/7/COHoLStUT7Dj3QslTCdQ2DbiDApCAjD/qUoD39HBmOcU9NoaivXZGK4
+	eLOLjWXngP8H0wBPil8V+XUqcgEElatMS+Kc5ZeSqT45g2NMRlb7IYMtIMQKntvjfHehcUo
+	x5+kQ8Me1FaREnAIiFB4lVFTvKejn9LeWlWgSDxr1H9nLHt0kotGfAHFPQ8GaC5piQDAesw
+	S3pVGvOkcdw9khnY9kL69aSLfTkHqpnQOFIKemPvgAgZPAoV3Ukgcs+6SRhXcHQANrCeNFL
+	TdVehDMN5mmYS1/Jr4L1ooFvpnd9jqVWwS1KdjE4/clP3CpcmEObwlaH/ILLYXENPOaLZ/x
+	KvEDGrL1KUaU5avHM0kF1IwePf5F2q0g44W/aM9uRhOFrf8uRMhDXPHbt+AivD8KksPAGRM
+	KHE2YdaHaEeWB9jisD38Ry/0wa9dgRJlTilmm0rQVIUVaYGBmqIUfBpkHB7Yta0TYjQdUtO
+	OfWLQ36fzUeKvVkZ0/7L8R9FQXLxE=
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+X-QQ-RECHKSPAM: 0
 
-Hello everyone,
+Hi Milan,
 
-I accidentally initialized my LUKS2-encrypted Kingston
-1TB NVMe as GPT using Windows Disk Management.
+I create the MR 
+https://gitlab.com/cryptsetup/cryptsetup/-/merge_requests/1076.
 
-I did not create a new volume or format the drive.
-I immediately disconnected it.
+Thank you for the suggestion!
+Liang Bo
 
-I know the original encryption password.
+On 12/23/26 18:12, Milan Broz wrote:
+> Hi,
+> 
+> thanks for the patch, but please create merge request in project as this 
+> is not a trivial contribution.
+> https://gitlab.com/cryptsetup/cryptsetup/-/merge_requests/new
+> 
+> There are some recent changes on main, so it is important you base it on 
+> the last main branch commit.
+> 
+> Thanks,
+> Milan
+> 
+> On 12/23/26 10:38 AM, Liang Bo wrote:
+>> Call set_digest_pbkdf_params() before 
+>> crypt_reencrypt_init_by_keyslot_context() in the encrypt and LUKS2 
+>> reencrypt initialization paths. The verification digest then reuses 
+>> the keyslot PBKDF parameters with CRYPT_PBKDF_NO_BENCHMARK unless 
+>> explicit PBKDF options are provided, avoiding an unnecessary benchmark 
+>> during header initialization.
+>>
+>> Assisted-by: Codex:deepseek-v4.1-flash
+>> ---
+>>   src/utils_reencrypt.c | 8 ++++++++
+>>   1 file changed, 8 insertions(+)
+>>
+>> diff --git a/src/utils_reencrypt.c b/src/utils_reencrypt.c
+>> index f423e428..53f72425 100644
+>> --- a/src/utils_reencrypt.c
+>> +++ b/src/utils_reencrypt.c
+>> @@ -815,6 +815,10 @@ static int encrypt_luks2_init(struct crypt_device 
+>> **cd, const char *data_device,
+>>           params.data_shift = imaxabs(data_shift) / SECTOR_SIZE,
+>>           params.resilience = "datashift";
+>>       }
+>> +    r = set_digest_pbkdf_params(*cd);
+>> +    if (r < 0)
+>> +        goto out;
+>> +
+>>       keyslot = !ARG_SET(OPT_KEY_SLOT_ID) ? 0 : 
+>> ARG_INT32(OPT_KEY_SLOT_ID);
+>>       r = crypt_reencrypt_init_by_keyslot_context(*cd, NULL, NULL, kc,
+>>                               CRYPT_ANY_SLOT, keyslot,
+>> @@ -2137,6 +2141,10 @@ static int reencrypt_luks2_init(struct 
+>> crypt_device *cd, const char *data_device
+>>           r = reencrypt_add_new_keyslots(cd, prefer_token, &kcs);
+>>           if (r < 0)
+>>               goto out;
+>> +    } else {
+>> +        r = set_digest_pbkdf_params(cd);
+>> +        if (r < 0)
+>> +            goto out;
+>>       }
+>>       /*
+> 
+> 
 
-My investigation produced the following results:
-
-- Device: Kingston SNV2S1000G
-- Capacity: 1000204886016 bytes
-- Logical sector size: 512 bytes
-- Cryptsetup version: 2.8.4
-- Both LUKS binary header signatures are missing.
-- Readable JSON metadata survives at byte offset 20480.
-- JSON document size: 736 bytes.
-- Keyslots: 1
-- Tokens: 0
-- Segments: 1
-- Digests: 1
-- Config entries: 2
-- The referenced keyslot area appears nonblank.
-
-Cryptsetup isLuks fails with error -22 during header
-loading.
-
-Cryptsetup repair on a disposable working copy reports
-that the device is not a valid LUKS device.
-
-I have preserved the original NVMe and a verified
-image of its first 1 GiB.
-
-Unfortunately, I have no known LUKS header backup.
-
-Is there a supported recovery procedure for this
-situation?
-
-Any advice would be greatly appreciated.
-
-Thank you.
